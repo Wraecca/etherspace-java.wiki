@@ -40,8 +40,8 @@ EtherSpace etherSpace = new EtherSpace.Builder()
 ## Sync / Async
 
 All method calls in Smart Contract interface are synchronized by default.
-Etherspace supports Coroutine (Kotlin), CompletableFuture (Java), RxJava (Java) for asynchronized method calls.
-Just make sure adding the corresponding `CallAdapter` in EtherSpace builder.
+Etherspace supports [Coroutine](https://kotlinlang.org/docs/reference/coroutines.html) (Kotlin), [CompletableFuture](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html) (Java), [RxJava](https://github.com/ReactiveX/RxJava) (Java) for asynchronized calls.
+Just make sure the corresponding `CallAdapter` is added on EtherSpace builder.
 
 ### CoroutineCallAdapter
 
