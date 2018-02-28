@@ -1,5 +1,9 @@
 # Configuration
 
+## Annotations
+
+
+
 ## Builder
 
 Using `EtherSpace.Builder` to construct a new instance.
@@ -25,7 +29,7 @@ EtherSpace etherSpace = new EtherSpace.Builder()
     
 - **calladapters**: 
 
-  Etherspace supports different response types through `CallAdapter`. See [Sync / Async](#sync-/-async)
+  Etherspace supports different response types through `CallAdapter`. See [Sync / Async](#sync--async)
 
   Return Type | CallAdapter
   ----------- | -----------
