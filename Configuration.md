@@ -25,7 +25,7 @@ EtherSpace etherSpace = new EtherSpace.Builder()
 
   Private Key or your wallet file. (format: [UTC JSON Keystore File](https://theethereum.wiki/w/index.php/Accounts,_Addresses,_Public_And_Private_Keys,_And_Tokens#UTC_JSON_Keystore_File))
   Can be `null` if you only want to make calls to constant functions.
-  You Can also supply different credentials in [Options](#options).
+  You Can also supply different credentials in [Options](../SmartContractInterface#options).
     
 - **calladapters**: 
 
@@ -102,37 +102,4 @@ EtherSpace etherSpace = new EtherSpace.Builder()
 Greeter greeter = etherSpace.create(SMART_CONTRACT_ADDRESS, RxGreeter.class);
 
 greeter.greet().subscribe(System.out::println); // Should be "Hello World"
-```
-
-## Options
-
-An `Options` can be appended to the parameter list in Smart Contract methods.
-Properties in `Options` will override predefined settings in runtime.
-
-```java
-public interface Greeter {
-    @Call
-    String greet() throws IOException;
-}
-
-EtherSpace etherSpace = new EtherSpace.Builder()
-        .provider("https://rinkeby.infura.io/") // Or your local node
-        .build();
-Greeter greeter = etherSpace.create(SMART_CONTRACT_ADDRESS, Greeter.class);
-
-Options options = new Options(BigInteger.ZERO, BigInteger.valueOf(8_000_000), BigInteger.valueOf(22_000_000_000L), new Credentials(YOUR_PRIVATE_KEY_OR_WALLET));
-TransactionReceipt receipt = greeter.greeter("Hello World", options);
-```
-
-## Gas
-
-Adding a `@cc.etherspace.Gas` annotation to SmartContract interface or method to override the default gas settings.
-
-```java
-@Gas(gas = "8000000", gasPrice = "22000000000")
-public interface Greeter {
-    @Send
-    @Gas(gas = "8000000", gasPrice = "22000000000")
-    TransactionReceipt greeter(String greeting) throws IOException;
-}
 ```
