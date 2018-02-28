@@ -76,11 +76,11 @@ System.out.println(greeter.greet()); // Should be "Hello World"
 
 ## Smart Contract Declaration
 
-- [Smart Contract Interface](../Smart-Contract-Interface)
+- [Smart Contract Interface](Smart-Contract-Interface)
 
 ## Configutation
 
-- [Configuration](../Configuration)
+- [Configuration](Configuration)
 
 ## Download
 
