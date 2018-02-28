@@ -1,17 +1,31 @@
-Etherspace uses the annotations, methods, and parameters in Java/Kotlin interface to define how to interact with Smart Contract.
+Etherspace uses annotations, methods, and parameters in Java/Kotlin interface to define how to interact with Smart Contract.
 
 ## Annotations
 
 ### @Call / @Send
 
-All the methods in the Smart Contract inteface need to be annotated either by `@cc.etherspace.Call` or `@cc.etherspace.Send`.
-The method name must be the function name of the underlying Smart Contract function. (or you can override it with `@Call.funcationName`)
+All the methods in the Smart Contract interface need to be annotated either by `@cc.etherspace.Call` or `@cc.etherspace.Send`.
+The method name is the function name of the underlying Smart Contract function. (or you can override it with `@Call.funcationName`)
+
+```java
+public interface Greeter {
+    @Send(functionName = "greeter")
+    TransactionReceipt anotherGreeter(String greeting) throws IOException;
+}
+```
 
 #### @Call
 
 Method annotated with `@Call` represent it's a constant(or View, Pure) function.
 The type and order of input/output parameters must match those defined in the Smart Contract function.
 Corresponding Solidity/Java Types are defined in [Solidity Data Types](#solidity-data-types).
+
+```java
+public interface Greeter {
+    @Call
+    String greet() throws IOException;
+}
+```
 
 #### @Send
 
@@ -26,6 +40,17 @@ The output parameter can be either `TransactionReceipt` or `String`(Transaction 
 - `String` (Transaction Hash)
 
   Returns the transaction hash without waiting for the block completed. This method will return right after the node accepted the transaction. (but not yet completed)
+
+```java
+// Java
+public interface Greeter {
+    @Send
+    String greeter(String greeting) throws IOException;
+
+    @Send(functionName = "greeter")
+    TransactionReceipt greeterWithReceipt(String greeting) throws IOException;
+}
+```
 
 ### @Gas
 
