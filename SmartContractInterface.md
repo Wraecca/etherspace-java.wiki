@@ -1,10 +1,10 @@
-Etherspace uses annotations, methods, and parameters in Java/Kotlin interface to define how to interact with Smart Contract.
+Etherspace turns a Smart Contract into a Java/Kotlin interface by using annotations.
 
 ## Annotations
 
 ### @Call / @Send
 
-All the methods in the Smart Contract interface need to be annotated either by `@cc.etherspace.Call` or `@cc.etherspace.Send`.
+All the methods in the interface need to be annotated either by `@cc.etherspace.Call` or `@cc.etherspace.Send`.
 The method name is the function name of the underlying Smart Contract function. (or you can override it with `@Call.funcationName`)
 
 ```java
@@ -65,9 +65,29 @@ public interface Greeter {
 }
 ```
 
+## Options
+
+An `Options` can be appended to the parameter list in Smart Contract methods.
+Properties in `Options` will override predefined settings in runtime. (Gas, Credentials, ...)
+
+```java
+public interface Greeter {
+    @Call
+    String greet() throws IOException;
+}
+
+EtherSpace etherSpace = new EtherSpace.Builder()
+        .provider("https://rinkeby.infura.io/") // Or your local node
+        .build();
+Greeter greeter = etherSpace.create(SMART_CONTRACT_ADDRESS, Greeter.class);
+
+Options options = new Options(BigInteger.ZERO, BigInteger.valueOf(8_000_000), BigInteger.valueOf(22_000_000_000L), new Credentials(YOUR_PRIVATE_KEY_OR_WALLET));
+TransactionReceipt receipt = greeter.greeter("Hello World", options);
+```
+
 ## Solidity Data Types
 
-For types in Smart Contract, below is a list of their corresponding Java Types:
+For types in Solidity, below is a list of their corresponding Java Types:
 
 Solidity Type | Java Type
 ------------- | ---------
@@ -127,7 +147,7 @@ public interface Greeter {
 
 ## Events
 
-Events defined in Smart Contract need be defined as classes in Java / Kotlin.
+Events defined in Smart Contract need be declared as classes in Java/Kotlin.
 For example, we have an `Modified` event defined in Smart Contract:
 
 ```javascript
@@ -136,7 +156,7 @@ event Modified(
         string oldGreeting, string newGreeting);
 ```
 
-Event defined in Kotlin / Java below. The constructor of the event class needs to be annotated with `@cc.etherspace.EventConstructor`. All the indexed parameters need to be annotated with `@cc.etherspace.Indexed` with the `Type` as `value`. For all array type in Solidity, the parameter type needs to be `@cc.etherspace.SolBytes32`.
+The corresponding `Modified` event is defined in Kotlin/Java below.
 
 ```kotlin
 // Kotlin
@@ -168,7 +188,11 @@ data class Modified @EventConstructor constructor(
     }
 ```
 
-After Transaction Receipt received, you can list the received events from the transaction logs:
+One of the public constructors of the event class needs to be annotated with `@cc.etherspace.EventConstructor` and contains the same type and order of parameters.
+All the indexed parameters need to be annotated with `@cc.etherspace.Indexed` with the `Type` defined in Smart Contract.
+For all array types (string and array) in Solidity, the parameters will be `@cc.etherspace.SolBytes32` instead. (See [Events](http://solidity.readthedocs.io/en/develop/contracts.html#events) in Solidity document)
+
+After `TransactionReceipt` received, you can list the received events from transaction logs:
 
 ```kotlin
 // Kotlin
