@@ -9,8 +9,8 @@ The method name is the function name of the underlying Smart Contract function. 
 
 ```java
 public interface Greeter {
-    @Send(functionName = "greeter")
-    TransactionReceipt anotherGreeter(String greeting) throws IOException;
+    @Send(functionName = "newGreeting")
+    TransactionReceipt anotherNewGreeting(String greeting) throws IOException;
 }
 ```
 
@@ -45,10 +45,10 @@ The output parameter can be either `TransactionReceipt` or `String`(Transaction 
 // Java
 public interface Greeter {
     @Send
-    String greeter(String greeting) throws IOException;
+    String newGreeting(String greeting) throws IOException;
 
-    @Send(functionName = "greeter")
-    TransactionReceipt greeterWithReceipt(String greeting) throws IOException;
+    @Send(functionName = "newGreeting")
+    TransactionReceipt newGreetingWithReceipt(String greeting) throws IOException;
 }
 ```
 
@@ -61,7 +61,7 @@ Adding a `@cc.etherspace.Gas` annotation to SmartContract interface or method to
 public interface Greeter {
     @Send
     @Gas(gas = "8000000", gasPrice = "22000000000")
-    TransactionReceipt greeter(String greeting) throws IOException;
+    TransactionReceipt newGreeting(String greeting) throws IOException;
 }
 ```
 
@@ -82,7 +82,7 @@ EtherSpace etherSpace = new EtherSpace.Builder()
 Greeter greeter = etherSpace.create(SMART_CONTRACT_ADDRESS, Greeter.class);
 
 Options options = new Options(BigInteger.ZERO, BigInteger.valueOf(8_000_000), BigInteger.valueOf(22_000_000_000L), new Credentials(YOUR_PRIVATE_KEY_OR_WALLET));
-TransactionReceipt receipt = greeter.greeter("Hello World", options);
+TransactionReceipt receipt = greeter.newGreeting("Hello World", options);
 ```
 
 ## Solidity Data Types
