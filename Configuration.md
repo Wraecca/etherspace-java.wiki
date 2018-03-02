@@ -1,9 +1,5 @@
 # Configuration
 
-## Annotations
-
-
-
 ## Builder
 
 Using `EtherSpace.Builder` to construct a new instance.
@@ -44,7 +40,7 @@ EtherSpace etherSpace = new EtherSpace.Builder()
 ## Sync / Async
 
 All method calls in Smart Contract interface are synchronized by default.
-Etherspace supports [Coroutine](https://kotlinlang.org/docs/reference/coroutines.html) (Kotlin), [CompletableFuture](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html) (Java), [RxJava](https://github.com/ReactiveX/RxJava) (Java) for asynchronized calls.
+Etherspace supports [Coroutine](https://kotlinlang.org/docs/reference/coroutines.html) (Kotlin), [CompletableFuture](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html) (Java), [RxJava 1](https://github.com/ReactiveX/RxJava) (Java) for asynchronized calls.
 Just make sure the corresponding `CallAdapter` is added on EtherSpace builder.
 
 ### CoroutineCallAdapter
@@ -86,20 +82,20 @@ Greeter greeter = etherSpace.create(SMART_CONTRACT_ADDRESS, CompletableFutureGre
 System.out.println(greeter.greet().join()); // Should be "Hello World"
 ```
 
-### RxCallAdapter
+### RxJavaCallAdapter
 
 ```java
 // Java
-interface RxGreeter {
+interface RxJavaGreeter {
     @Call
     Observable<String> greet();
 }
 
 EtherSpace etherSpace = new EtherSpace.Builder()
         .provider("https://rinkeby.infura.io/") // Or your local node
-        .addCallAdapter(new RxCallAdapter<>())
+        .addCallAdapter(new RxJavaCallAdapter<>())
         .build();
-Greeter greeter = etherSpace.create(SMART_CONTRACT_ADDRESS, RxGreeter.class);
+Greeter greeter = etherSpace.create(SMART_CONTRACT_ADDRESS, RxJavaGreeter.class);
 
 greeter.greet().subscribe(System.out::println); // Should be "Hello World"
 ```
