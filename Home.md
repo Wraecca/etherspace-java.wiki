@@ -1,7 +1,6 @@
 Etherspace is a type-safe Ethereum client to interact with Ethereum Smart Contract. 
 
-For example, we have a `greeter` smart contract here:
-(taken form [ETHEREUM » Create a digital greeter](https://www.ethereum.org/greeter))
+For example, to access `greeter` smart contract from [ETHEREUM » Create a digital greeter](https://www.ethereum.org/greeter):
 
 ```javascript
 contract greeter {
@@ -20,7 +19,7 @@ contract greeter {
 }
 ```
 
-By defining a Smart Contract interface in Kotlin / Java:
+By defining a Smart Contract interface in Kotlin / Java: (see: [Smart Contract Interface](Smart-Contract-Interface))
 
 ```kotlin
 // Kotlin
@@ -46,7 +45,9 @@ public interface Greeter {
 }
 ```
 
-Etherspace generates an implementation of `Greeter` interface. You can than use `greeter` to interact with the Greeter smart contract!
+Etherspace generates an implementation of `Greeter` interface. 
+
+You can than use `greeter` to interact with Smart Contract on Ethereum!
                                                                
 
 ```kotlin
@@ -74,7 +75,7 @@ System.out.println(greeter.greet()); // Should be "Hello World"
 
 ```
 
-## Smart Contract Declaration
+## Declaring a Smart Contract interface
 
 - [Smart Contract Interface](Smart-Contract-Interface)
 
