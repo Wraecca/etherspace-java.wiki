@@ -1,6 +1,6 @@
 Etherspace is a type-safe Ethereum client to interact with Ethereum Smart Contract. 
 
-For example, to access `greeter` smart contract from [ETHEREUM » Create a digital greeter](https://www.ethereum.org/greeter):
+For example, to access `greeter` smart contract from [ETHEREUM » Create a digital greeter](https://www.ethereum.org/greeter) (Slightly modified because we need a setter):
 
 ```javascript
 contract greeter {
@@ -16,6 +16,12 @@ contract greeter {
     function greet() constant returns (string) {
         return greeting;
     }
+
+    /* Update greeting */
+    function newGreeting(string _greeting) public returns (string) {
+        greeting = _greeting;
+        return greeting;
+    }
 }
 ```
 
@@ -26,7 +32,7 @@ By defining a Smart Contract interface in Kotlin / Java: (see: [Smart Contract I
 interface Greeter {
     @Throws(IOException::class)
     @Send
-    fun greeter(greeting: String): TransactionReceipt
+    fun newGreeting(greeting: String): TransactionReceipt
 
     @Throws(IOException::class)
     @Call
@@ -38,7 +44,7 @@ interface Greeter {
 // Java
 public interface Greeter {
     @Send
-    TransactionReceipt greeter(String greeting) throws IOException;
+    TransactionReceipt newGreeting(String greeting) throws IOException;
     
     @Call
     String greet() throws IOException;
@@ -58,7 +64,7 @@ val etherSpace = EtherSpace.build {
 }
 var greeter = etherSpace.create(SMART_CONTRACT_ADDRESS, Greeter::class.java)
 
-val receipt = greeter.greeter("Hello World")
+val receipt = greeter.newGreeting("Hello World")
 println(greeter.greet()) // Should be "Hello World"
 ```
 
@@ -70,7 +76,7 @@ EtherSpace etherSpace = new EtherSpace.Builder()
         .build();
 Greeter greeter = etherSpace.create(SMART_CONTRACT_ADDRESS, Greeter.class);
 
-TransactionReceipt receipt = greeter.greeter("Hello World");
+TransactionReceipt receipt = greeter.newGreeting("Hello World");
 System.out.println(greeter.greet()); // Should be "Hello World"
 
 ```
