@@ -101,7 +101,7 @@ System.out.println(greeter.greet()); // Should be "Hello World"
 
   dependencies {
     ...
-    compile 'com.github.Wraecca:etherspace-java:0.1.0'
+    compile 'cc.etherspace.etherspace-java:etherspace-java:0.1.0'
   }
   ```
 
@@ -116,7 +116,7 @@ System.out.println(greeter.greet()); // Should be "Hello World"
   </repositories>
 
   <dependency>
-    <groupId>com.github.Wraecca</groupId>
+    <groupId>cc.etherspace.etherspace-java</groupId>
     <artifactId>etherspace-java</artifactId>
     <version>0.1.0</version>
   </dependency>
