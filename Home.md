@@ -1,4 +1,10 @@
+# etherspace-java
+
+A Retrofit-like Ethereum client for Android, Java, and Kotlin.
+
 [![Release](https://jitpack.io/v/cc.etherspace.etherspace-java/Repo.svg?style=flat-square)](https://jitpack.io/#cc.etherspace.etherspace-java/Repo)
+
+## Introduction
 
 Etherspace is a type-safe Ethereum client to interact with Ethereum Smart Contract. 
 
@@ -139,3 +145,8 @@ System.out.println(greeter.greet()); // Should be "Hello World"
     <version>{version}</version>
   </dependency>
   ```
+
+## Bug reports & feature requests
+
+Please submit [issues](https://github.com/Wraecca/etherspace-java/issues) or [pull requests](https://github.com/Wraecca/etherspace-java/pulls) for bugs and features, or contact me at [tempo@zaoo.com](mailto:tempo@zaoo.com).
+Any feedback is welcome!
