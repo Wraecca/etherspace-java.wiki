@@ -108,8 +108,10 @@ System.out.println(greeter.greet()); // Should be "Hello World"
 
   dependencies {
     ...
-    compile 'cc.etherspace.etherspace-java:etherspace-java:{version}' // JDK 8
-    implementation 'cc.etherspace.etherspace-java:etherspace-android:{version}' // Android
+    // JDK 8
+    compile 'cc.etherspace.etherspace-java:etherspace-java:{version}'
+    // Android
+    implementation 'cc.etherspace.etherspace-java:etherspace-android:{version}'
   }
   ```
 
