@@ -1,3 +1,5 @@
+[![Release](https://jitpack.io/v/cc.etherspace.etherspace-java/Repo.svg?style=flat-square)](https://jitpack.io/#cc.etherspace.etherspace-java/Repo)
+
 Etherspace is a type-safe Ethereum client to interact with Ethereum Smart Contract. 
 
 For example, to access `greeter` smart contract from [ETHEREUM » Create a digital greeter](https://www.ethereum.org/greeter) (Slightly modified because we need a setter):
@@ -55,7 +57,6 @@ Etherspace generates an implementation of `Greeter` interface.
 
 You can than use `greeter` to interact with Smart Contract on Ethereum!
                                                                
-
 ```kotlin
 // Kotlin
 val etherSpace = EtherSpace.build {
@@ -81,7 +82,12 @@ System.out.println(greeter.greet()); // Should be "Hello World"
 
 ```
 
-## Declaring a Smart Contract interface
+## Example Apps
+
+- Java / Kotlin: [etherspace-java-example](https://github.com/Wraecca/etherspace-java/tree/master/etherspace-java-example)
+- Android: [etherspace-android-example](https://github.com/Wraecca/etherspace-java/tree/master/etherspace-android-example)
+
+## Declaring Smart Contract Interfaces
 
 - [Smart Contract Interface](Smart-Contract-Interface)
 
@@ -91,8 +97,9 @@ System.out.println(greeter.greet()); // Should be "Hello World"
 
 ## Download
 
-- Gradle
+[![Release](https://jitpack.io/v/cc.etherspace.etherspace-java/Repo.svg?style=flat-square)](https://jitpack.io/#cc.etherspace.etherspace-java/Repo)
 
+- Gradle
   ```gradle
   repositories {
     ...
@@ -101,7 +108,8 @@ System.out.println(greeter.greet()); // Should be "Hello World"
 
   dependencies {
     ...
-    compile 'cc.etherspace.etherspace-java:etherspace-java:0.1.0'
+    compile 'cc.etherspace.etherspace-java:etherspace-java:{version}' // JDK 8
+    implementation 'cc.etherspace.etherspace-java:etherspace-android:{version}' // Android
   }
   ```
 
@@ -115,9 +123,17 @@ System.out.println(greeter.greet()); // Should be "Hello World"
     </repository>
   </repositories>
 
+  <!-- JDK 8 -->
   <dependency>
     <groupId>cc.etherspace.etherspace-java</groupId>
     <artifactId>etherspace-java</artifactId>
-    <version>0.1.0</version>
+    <version>{version}</version>
+  </dependency>
+
+  <!-- Android -->
+  <dependency>
+    <groupId>cc.etherspace.etherspace-java</groupId>
+    <artifactId>etherspace-android</artifactId>
+    <version>{version}</version>
   </dependency>
   ```
