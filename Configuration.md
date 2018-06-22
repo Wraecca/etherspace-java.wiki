@@ -99,3 +99,58 @@ Greeter greeter = etherSpace.create(SMART_CONTRACT_ADDRESS, RxJavaGreeter.class)
 
 greeter.greet().subscribe(System.out::println); // Should be "Hello World"
 ```
+
+## Multi-threads
+
+Because of nonce, transactions need to be submitted in order. After the transactions submitted, transaction receipts can be requested asynchronously.
+
+### CoroutineCallAdapter
+
+```kotlin
+// Kotlin
+interface CoroutineGreeter {
+    @Throws(IOException::class)
+    @Send
+    fun newGreeting(greeting: String): Deferred<TransactionHash>
+}
+
+val etherSpace = EtherSpace.build {
+    provider = "https://rinkeby.infura.io/"
+    callAdapters += CoroutineCallAdapter()
+}
+greeter = etherSpace.create(SMART_CONTRACT_ADDRESS, CoroutineGreeter::class.java)
+
+runBlocking {
+    var hash1 = greeter.newGreeting("call 1").await()
+    var hash2 = greeter.newGreeting("call 2").await()
+    listOf(hash1, hash2)
+        .map { it.requestTransactionReceipt<Deferred<TransactionReceipt>>() }
+        .map { it.await() }
+        .forEach { println("Transaction returned with hash: ${it.transactionHash}") }
+}
+```
+
+### CompletableFutureCallAdapter
+
+```java
+// Java
+interface CompletableFutureCallAdapter {
+    @Send
+    CompletableFuture<TransactionHash> newGreeting(String greeting) throws IOException;
+}
+
+EtherSpace etherSpace = new EtherSpace.Builder()
+        .provider("https://rinkeby.infura.io/") // Or your local node
+        .addCallAdapter(new CompletableFutureCallAdapter<>())
+        .build();
+Greeter greeter = etherSpace.create(SMART_CONTRACT_ADDRESS, CompletableFutureGreeter.class);
+
+TransactionHash hash1 = greeter.newGreeting("call 1").join();
+TransactionHash hash2 = greeter.newGreeting("call 2").join();
+List<CompletableFuture<TransactionReceipt>> futures = Stream.of(hash1, hash2)
+    .map(TransactionHash::<CompletableFuture<TransactionReceipt>>requestTransactionReceipt)
+    .collect(Collectors.toList());
+futures.stream()
+    .map(CompletableFuture::join)
+    .forEach(receipt -> System.out.println("Transaction returned with hash: " + receipt.getTransactionHash()));
+```
