@@ -37,7 +37,7 @@ The output parameter can be either  `TransactionHash`, `TransactionReceipt` or `
 
   Returns the transaction hash without waiting for the block completed. This method will return right after the node accepted the transaction. (but not yet completed)
 
-  Calling `TransactionHash.requestTransactionReceipt()` returns the transaction receipt. The result will be decorated by `CallAdapter` in `EtherSpace`. Ex: `CoroutineCallAdapter` will return `Deferred<TransactionReceipt>`, and `CompletableFutureCallAdapter` will return `CompletableFuture<TransactionReceipt>`.
+  Calling `TransactionHash.requestTransactionReceipt()` returns the transaction receipt. (This is a blocking call) The result will be decorated by `CallAdapter` in `EtherSpace`. Ex: `CoroutineCallAdapter` will return `Deferred<TransactionReceipt>`, and `CompletableFutureCallAdapter` will return `CompletableFuture<TransactionReceipt>`.
 
 - `cc.etherspace.TransactionReceipt`
 
