@@ -1,4 +1,4 @@
-Etherspace turns a Smart Contract into a Java/Kotlin interface by using annotations.
+Etherspace turns a Smart Contract into a Java/Kotlin interface by annotations.
 
 ## Annotations
 
@@ -10,7 +10,7 @@ The method name is the function name of the underlying Smart Contract function. 
 ```java
 public interface Greeter {
     @Send(functionName = "newGreeting")
-    TransactionReceipt anotherNewGreeting(String greeting) throws IOException;
+    TransactionHash anotherNewGreeting(String greeting) throws IOException;
 }
 ```
 
@@ -31,7 +31,13 @@ public interface Greeter {
 
 Method annotated with `@Send` represent it's a function with transaction.
 The type and order of input parameters must match those defined in the Smart Contract function.
-The output parameter can be either `TransactionReceipt` or `String`(Transaction Hash). 
+The output parameter can be either  `TransactionHash`, `TransactionReceipt` or `String`(Transaction Hash). 
+
+- `cc.etherspace.TransactionHash`
+
+  Returns the transaction hash without waiting for the block completed. This method will return right after the node accepted the transaction. (but not yet completed)
+
+  Calling `TransactionHash.requestTransactionReceipt()` returns the transaction receipt. The result will be decorated by `CallAdapter` in `EtherSpace`. Ex: `CoroutineCallAdapter` will return `Deferred<TransactionReceipt>`, and `CompletableFutureCallAdapter` will return `CompletableFuture<TransactionReceipt>`.
 
 - `cc.etherspace.TransactionReceipt`
 
