@@ -151,6 +151,33 @@ public interface Greeter {
 }
 ```
 
+## Two dimensional array
+
+```javascript
+contract greeter {
+    function twoDimensionalArray(uint[5][] array) constant returns (uint) {
+        ...
+    }
+}
+```
+
+```kotlin
+// Kotlin
+interface Greeter {
+    @Throws(IOException::class)
+    @Call
+    fun twoDimensionalArray(array: List<SolArray5<SolUint256>>): SolUint256
+}
+```
+
+```java
+// Java
+public interface Greeter {
+    @Call
+    SolUint256 twoDimensionalArray(List<SolArray5<SolUint256>> array) throws IOException;
+}
+```
+
 ## Events
 
 Events defined in Smart Contract need be declared as classes in Java/Kotlin.
